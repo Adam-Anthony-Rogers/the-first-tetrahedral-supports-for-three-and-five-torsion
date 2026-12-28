@@ -1,0 +1,710 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=24mm,bottom=22mm,headheight=16pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,mathpazo,microtype,booktabs,tabularx,array,xcolor,fancyhdr}
+\usepackage[scaled=.91]{helvet}
+\usepackage{courier}
+\definecolor{ink}{HTML}{142E44}
+\definecolor{sea}{HTML}{006862}
+\definecolor{muted}{HTML}{435D72}
+\definecolor{sand}{HTML}{FAF0E7}
+\definecolor{fog}{HTML}{E8F4F2}
+\definecolor{rust}{HTML}{963C19}
+\definecolor{grid}{HTML}{CDDDDF}
+\usepackage[colorlinks,urlcolor=sea,linkcolor=sea]{hyperref}
+\urlstyle{same}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength\parindent{0pt}\setlength\parskip{5.5pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\renewcommand{\arraystretch}{1.2}
+\setlength{\tabcolsep}{4.5pt}
+\newcommand{\sectiontitle}[2]{\pdfbookmark[1]{#2}{pg\thepage}{\sffamily\bfseries\color{sea}\small #1\par}\vspace{1mm}{\sffamily\bfseries\fontsize{20}{23}\selectfont #2\par}\vspace{1mm}}
+\newcommand{\sub}[1]{\par\vspace{2.5mm}{\sffamily\bfseries\color{sea}\large #1\par}\nopagebreak}
+\newcommand{\boxnote}[3]{\par\begingroup\setlength\fboxsep{9pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep}{\sffamily\small\color{ink}{\bfseries #2}\enspace #3}}\endgroup\par}
+\newcommand{\note}[2]{\boxnote{fog}{#1}{#2}}
+\newcommand{\warn}[2]{\boxnote{sand}{#1}{#2}}
+\newcommand{\src}[1]{\par\vspace{1.2mm}{\footnotesize\color{muted}#1\par}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv #1}}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\newcommand{\head}[1]{\textsf{\textbf{\color{muted}#1}}}
+\newcommand{\mc}{\mathcal C}
+\linespread{1.065}
+\newcommand{\series}{SIX PAPERS}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+% Quotiens production kit, adapted for one full-length paper per issue.
+% The shared publication style is inlined to keep the article source portable.
+\usepackage{graphicx}
+\definecolor{Qnavy}{HTML}{1C2541}
+\definecolor{Qgold}{HTML}{B08D3C}
+\definecolor{Qivory}{HTML}{F7F5EF}
+\definecolor{Qslate}{HTML}{48566E}
+\definecolor{Qgreen}{HTML}{006862}
+\newcommand{\IssueNumber}{3}
+\newcommand{\IssueTitle}{The first tetrahedral supports for three- and five-torsion}
+\newcommand{\IssueAuthor}{Adam Anthony Rogers}
+\newcommand{\IssueAffiliation}{Swanson Reed, Fort Worth, Texas}
+\newcommand{\IssueDate}{27 December 2026}
+\newcommand{\IssueField}{Combinatorial topology}
+\hypersetup{pdftitle={The first tetrahedral supports for three- and five-torsion},pdfsubject={Quotiens | Volume 1 | Issue 3 | 27 December 2026 | Combinatorial topology},pdfauthor={Adam Anthony Rogers},pdfkeywords={Simplicial complexes, integral homology, torsion, rigidity, Smith normal form},pdfdisplaydoctitle=true,bookmarksopen=false}
+\newcommand{\Qsize}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\Qitem}[2]{\par\noindent\hyperlink{page.#1}{\makebox[10mm][l]{\color{Qgreen}\sffamily\bfseries #1}\strut #2}\par}
+\newcommand{\Qline}{\par\noindent{\color{Qgold}\rule{\linewidth}{.65pt}}\par}
+\fancyhead[L]{\sffamily\small\color{Qnavy}\textbf{Quotiens}\enspace{\color{Qgold}/}\enspace Vol.~1, Issue~\IssueNumber}
+\fancyhead[R]{\sffamily\footnotesize\color{Qslate}\IssueField}
+\fancyfoot[L]{\sffamily\footnotesize\color{Qslate}\IssueAuthor\quad{\color{Qgold}/}\quad\IssueDate}
+\fancyfoot[R]{\sffamily\small\bfseries\color{Qnavy}\thepage}
+\newcommand{\Qfront}{%
+\pagenumbering{roman}
+\begingroup\linespread{1}\selectfont\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\color{Qnavy}
+\ifdefined\ArticleOnly\else
+\pdfbookmark[0]{Quotiens | Volume 1 | Issue 3}{qcover}
+\thispagestyle{empty}\pagecolor{Qivory}
+{\sffamily\bfseries\Qsize{10}{12}VOLUME 1 \quad {\color{Qgold}/} \quad ISSUE 3\hfill 27 DECEMBER 2026\par}
+\vspace{2pt}\Qline
+\begin{center}
+\vspace*{5mm}
+\IfFileExists{assets/masthead.png}{\includegraphics[width=87mm]{assets/masthead.png}}{%
+\IfFileExists{masthead.png}{\includegraphics[width=87mm]{masthead.png}}{%
+{\Qsize{45}{52}\bfseries Quotiens\par}\medskip{\sffamily Journal of Recorded Analysis and Exact Quotients\par}}}
+\vfill
+{\sffamily\bfseries\color{Qgreen}\Qsize{10.5}{13}COMBINATORIAL TOPOLOGY\par}
+\vspace{5mm}
+{\Qsize{23}{28}\bfseries The first tetrahedral supports\\for three- and five-torsion\par}
+\vspace{7mm}
+{\color{Qgold}\rule{28mm}{.9pt}}\par
+\vspace{6mm}
+{\Qsize{15}{18}\IssueAuthor\par}\vspace{2mm}
+{\sffamily\Qsize{10.8}{14}\color{Qslate}\IssueAffiliation\par}
+\vfill
+{\sffamily\small\bfseries QUOTIENS PRESS\quad{\color{Qgold}/}\quad\href{https://quotiens.org/}{quotiens.org}\par}
+\end{center}
+\clearpage\nopagecolor
+\fi
+\thispagestyle{empty}
+\pdfbookmark[0]{In this issue}{qguide}
+{\sffamily\bfseries\Qsize{10.5}{13}QUOTIENS\quad{\color{Qgold}/}\quad VOLUME 1\quad{\color{Qgold}/}\quad ISSUE 3\hfill 27 DECEMBER 2026\par}\vspace{1mm}\Qline
+\vspace{6mm}
+{\raggedright\bfseries\Qsize{20}{24}\IssueTitle\par}\vspace{3mm}
+{\sffamily\small\textbf{\IssueAuthor}\enspace{\color{Qgold}/}\enspace\IssueAffiliation\par}
+\vspace{8mm}
+{\raggedright\sffamily\bfseries\color{Qgreen}\Qsize{13}{16}How few tetrahedra can create torsion?\par}
+\vspace{2.5mm}{\Qsize{11.2}{15}A collection of triangular faces can form a cycle that bounds only after several copies are added. The first examples of orders three and five in integral second homology require 23 and 29 tetrahedra, respectively. The computer-assisted classification gives four smallest supports at three and fourteen at five. A separate argument treats order three in dimensions at least nineteen.\par}
+\vspace{4mm}
+{\Qsize{10.8}{14}\textbf{Scope.} The enumeration concerns the subcomplex generated by the tetrahedra. Higher-dimensional faces still contribute their tetrahedral faces to the count. The proof uses finite computations alongside structural reductions.\par}
+\vspace{7mm}
+{\sffamily\bfseries\color{Qgreen}\Qsize{12}{15}In this issue\par}\vspace{2mm}
+{\Qsize{10.8}{18}\Qitem{1}{Minimal cycles and vertex links}
+\Qitem{3}{Four supports at the first threshold}
+\Qitem{6}{Excluding larger primes through 23 tetrahedra}
+\Qitem{9}{Fourteen smallest supports at five}
+\Qitem{11}{The ten-vertex exclusion and cyclic presentations}
+\Qitem{15}{A face bound in higher dimensions}
+\Qitem{21}{The last profiles and the scope of the dimension law}}
+\vspace{7mm}
+{\sffamily\bfseries\color{Qgreen}\Qsize{12}{15}Evidence and disclosures\par}
+\vspace{2mm}
+{\Qsize{10.3}{13.5}The files include the facets of all eighteen extremal supports, a test of their group presentations and a separate ten-vertex exclusion.\par}
+\vspace{1.8mm}
+{\Qsize{10.3}{13.5}The author founded \emph{Quotiens} and has disclosed provisional patent applications concerning measurement and information processing. AI tools assisted with research and preparation. The accompanying source archive contains selected checks.\par}
+\vspace{3mm}
+{\Qsize{9.5}{12.5}\hypertarget{praIII}{}\textbf{[PRA3]} Adam Anthony Rogers, \emph{Principles of Recorded Analysis}, 3rd edition, 27 December 2026.\\DOI~\mbox{\href{https://doi.org/10.5281/zenodo.25706431}{10.5281/zenodo.25706431}}. See Vol.~I, Proposition 1.12.2, p. 5dk.\par}
+\vfill
+{\sffamily\Qsize{9.5}{12.5}\color{Qslate}\textbf{Keywords.} Simplicial complexes, integral homology, torsion, rigidity, Smith normal form.\par}
+\vspace{3mm}\Qline\vspace{2mm}
+{\Qsize{9.7}{13}\textbf{Citation.} Adam Anthony Rogers. \IssueTitle. \emph{Quotiens} \textbf{1}(3), 1--\pageref*{qend} (2026).\par}
+\vspace{4pt}{\sffamily\Qsize{8.8}{11}\color{Qslate}Journal of Recorded Analysis and Exact Quotients\hfill Quotiens Press\par}
+\clearpage\endgroup
+\pagenumbering{arabic}
+\pdfbookmark[0]{The first tetrahedral supports for three- and five-torsion}{qarticle}
+}
+
+
+\begin{document}
+\Qfront
+
+\color{ink}
+\renewcommand{\series}{12\quad COMBINATORIAL TOPOLOGY}
+\sectiontitle{12.1\quad CLASSIFICATION}{The first supports for odd torsion}
+How many tetrahedra force torsion to become possible in integral second homology? The minima for three and five are 23 and 29. We classify all supports at both thresholds. Section 12.6B supplies the new prime-five proof.
+\note{Dimension law, Sections 12.9--12.16.}{For every $d\ge19$, the minimum number of $d$-simplices producing an element of order three in $H_{d-1}$ is $8d-1$. At $d=19$ the minimum is 151.}
+\note{Computer-assisted classification.}{Through 23 tetrahedra, odd torsion requires one of four eight-vertex supports with $H_2=\Z/3$. Through 29, a prime $p\ge5$ requires one of fourteen supports with $H_2=\Z/5$. These groups refer to the subcomplex generated by the tetrahedra. Count every tetrahedron, including faces of larger simplices.}
+\sub{Reduction to a minimal cycle}
+In any finite complex $X$ put $B=\partial_3$. The cokernel modulo $H_2$ is free. Smith form equates 3-torsion to a rank drop modulo three, equivalently a ternary cycle without an integral cycle lift using \emph{any} tetrahedra of $X$. Deleting unused columns preserves this failure. Higher faces do not affect it. Section 12.3 supplies $f\le23$.
+ 
+Minimise the support size $f$ globally among nonliftable cycles, then maximise the active vertex count $r$. Let $K$ be the generated complex. A nonzero ternary dependence on a proper subset, scaled to cancel one term, would split the cycle into two liftable smaller cycles. A rational dependence would give a primitive integral cycle with nonzero reduction and allow the same cancellation using its integral lift. Thus $K$ is connected, its columns are rationally independent, and $b_3(K;\Q)=0$.
+ 
+Each vertex link is a ternary two-cycle. A proper nonempty subcycle retaining the given coefficients would split the link into two cycles. Splitting the vertex accordingly leaves a closed chain, since at that vertex the two link boundaries vanish separately. Identifying the two copies pushes an integral lift back if one exists. This contradicts maximality of $r$.
+\sub{Two constraints on small supports}
+Every vertex has at least five neighbours. With four neighbours the link must be the full tetrahedral boundary. The tetrahedron on those neighbours cannot already occur, by rational independence. Replace the four incident facets by that one tetrahedron with matching boundary. Any integral lift after the replacement would lift the original by putting back the oriented cone with the same coefficient. This contradicts minimality. Fewer neighbours cannot support a nonzero link cycle.
+ 
+Orient all facets so the given coefficients are $+1$, and let $Y=\partial\sum F/3$ over the integers. This nonzero integral two-cycle needs at least four triangles. Each triangle multiplicity $m_T$ is at least two, and at least three on the support of $Y$. With $a$ triangles and $e$ edges,
+\[
+   E=\sum_T(m_T-2)=4f-2a\ge4,\qquad a\le2f-2\le44 .
+\]
+\src{The classification concerns the support of the boundary columns. Adding unused vertices or lower faces only adds zero rows or changes the surrounding free part. The independent checks and a certificate for the full group appear in 12.4.}
+\newpage
+\sectiontitle{12.2\quad RIGIDITY}{Why nine vertices are impossible}
+Assume $r\ge9$. By Fogelsanger's rigidity theorem for fixed-coefficient minimal cycles, the graph is generically rigid in dimension four and the vertex links in dimension three. Write $g_v$ for degree and $\ell_v$ for the number of link edges. The row nullities of the generic rigidity matrices give
+\[
+ u=e-4r+10\ge0,\quad s_v=\ell_v-3g_v+6\ge0,\quad
+ \sum_v s_v=3a-6e+6r,\quad e\le r+22.
+\]
+At a generic four-dimensional placement the star of $v$ has $g_v+1$ vertices and $g_v+\ell_v$ edges, and rank at most $4(g_v+1)-10$ by trivial motions. Extending its row dependencies by zero gives $s_v\le u$.
+\sub{A three-sheeted cover closes the equality case}
+If $b_1(K;\Q)>0$, map the free part of integral first homology onto $\Z$ and reduce modulo three. An edge cocycle representing this surjection gives three copies of each vertex with sheet difference on each edge prescribed by the cocycle. Triangle sums vanish, so every simplex lifts three times. The induced map on loops is onto, making the cover connected. Every lifted star is a copy of its original.
+ 
+Lift all facets with their ternary coefficients. Any nonempty fixed-coefficient subcycle containing one facet must contain every facet incident to any of its vertices by link minimality. Connectivity propagates this to the entire cover. Rigidity gives $3e\ge12r-10$, impossible since $3e\le3r+66$ for $r\ge9$. Hence $b_1=0$. Two sheets alone would allow equality at $r=9,e=31$.
+\sub{The remaining stress counts}
+Euler characteristic gives $1\le r-e+a-f$. Substitution yields
+\[
+ f\ge e-r+3=3r-7+u,\quad ru\ge\sum_v s_v\ge3(f-e+r+1)\ge12 .
+\]
+Thus $r=9$ and $2\le u\le3$. Put $h_v=\sum_{T\ni v}(m_T-2)$. Counting triangle incidences in a link gives $2\ell_v+h_v\equiv0\pmod3$, hence $s_v\equiv h_v\pmod3$.
+ 
+If $u=2$, $e=28$ and $22\le f\le23$ give $E\le6$. Each of at least four vertices of $Y$ has $h_v\ge3$, as its link in the integral cycle is a nonzero graph cycle. Since $0\le s_v\le2$, $\sum s_v\le3E-12\le6$, impossible.
+ 
+If $u=3$, then $f=23,e=29,a=44,E=4$. The four triangles of $Y$ form a tetrahedral boundary by edge cancellation. Thus $h_v=0$ or 3. Since $\sum s_v=12$, exactly four vertices have $s_v=3$. Their stars each have $4g_v-3$ edges. Degree five is impossible since $\ell_v=12>10$. Degrees six or seven leave only eight or four edges outside the star, but the two or one non-neighbours need at least nine or five such edges. Thus all four have degree eight and their stars contain all 29 edges.
+ 
+For any other vertex $v$, the four special vertices are universal in its link. Indeed every edge from $v$ belongs to each special star, so each relevant triangle exists. This gives $\ell_v\ge4g_v-10>3g_v-6$, contradicting $s_v=0$. Thus the maximal $r$ is at most eight.
+\src{Rigidity input from \href{https://arxiv.org/pdf/math/0505334}{Nevo, Theorem 2.2}, restating Fogelsanger with fixed-coefficient subchain minimality.}
+\newpage
+\sectiontitle{12.3\quad FINITE CERTIFICATE}{Thirteen records reduce to four types}
+Pad to eight labels. Each tetrahedron omits four labels. Some label, called 7, is omitted by at most $\lfloor f/2\rfloor\le11$ tetrahedra. Let $q$ denote this avoiding chain of size $t$. The whole ternary cycle is $q-7*\partial q$, taking the cone vertex first. Hence $t>0$ and $f=t+|\operatorname{supp}(\partial q\bmod3)|$.
+ 
+Restrict the avoiding boundary matrix to the rows where $\partial q$ vanishes modulo three. Its rational rank must be $t$. Otherwise a rational kernel vector can be completed using the available cone columns to yield a rational dependence. Conversely full rank precludes such a dependence, because the cone columns have distinct non-cone triangle rows. A nonzero ternary cycle with full rational column rank proves a rank drop.
+\sub{Enumeration and relabelling}
+There are 35 possible avoiding facets. The first implementation adds one facet to each smaller orbit representative, removes complete permutation orbits and tests Gram determinants by fraction-free elimination. The second visits labelled supports, sorts vertex degrees, retains a canonical mask and tests rank modulo 2053. Every minor has modulus at most $2^{11}=2048$ by the column norm bound, so the latter test is exact. Each routine checks its labelled orbit total against $\binom{35}t$.
+ 
+Singleton rows force cone facets. Reject supports if those alone exceed budget or if multiply covered rows cannot supply full rank. For each survivor check all $2^{t-1}$ choices of signs up to global reversal. Both searches cover 703,680,423 labelled supports, 150,816 orbits and 15,613,184 sign assignments after pruning. No case succeeds below 23. At 23 the hit counts for $t=8,9,10,11$ are $1,4,6,2$ respectively.
+ 
+For each hit we reconstruct the cone and order vertices by incident facet counts. We minimise the sorted facet list over all permutations respecting that order, now including the cone vertex. The two searches agree on the following four canonical supports. The displayed degrees here count facets.
+\par\begin{tabularx}{\linewidth}{@{}l X rrr@{}}
+\toprule\head{Type}&\head{Facet degrees}&\head{$(e,a)$}&\head{Symmetries}&\head{Labelled}\\\midrule
+I & 8, 8, 10, 12, 13, 13, 13, 15 & 27,43 &2&20,160\\
+II & 8, 8, 10, 11, 13, 14, 14, 14 &27,43&2&20,160\\
+III & 8, 8, 10, 12, 13, 13, 14, 14 &27,43&1&40,320\\
+IV & 10, 10, 10, 10, 13, 13, 13, 13 &28,44&24&1,680\\\bottomrule
+\end{tabularx}\par
+The counts sum to 82,320 labelled supports. On each, exact Smith form gives 22 unit factors and one 3. The four degree sequences already distinguish the types. The computation proves the lower bound first and then applies to every minimiser, since only the largest possible vertex count needed the splitting argument.
+\note{Small witness.}{With increasing orientations take $q=[0124]-[0134]-[0135]-[1235]+[1245]-[0136]+[0236]-[0246]$. It needs 15 cone facets. Rows $124,024,014,013,135,125,036,026$ have determinant of modulus three on those eight columns. Full lists and permutation certificates are supplied with the code.}
+\newpage
+\sectiontitle{12.4\quad INDEPENDENT CHECKS}{A short certificate for each support}
+For the four generated complexes one can strengthen the conclusion to simple connectivity and $H_2(K;\Z)\cong\Z/3$. The certificate for each complex uses its actual list of tetrahedra, so it remains valid if a different program enumerates the orbits in a different order.
+\sub{How to check the four positive examples}
+Use increasing orientations on the sorted lists in \texttt{12/types.csv}. Join tetrahedra that share a triangle occurring exactly twice. For every type this graph has a spanning tree. The 22 tree rows, after deleting the root column, have determinant $\pm1$ by leaf elimination. Propagate signs from a root sign of $+1$ to make the tree rows vanish on a vector $c$ of signs. In every case $Bc\ne0$ and all its entries are $0,\pm3$. Replacing the root column by $Bc$ preserves the absolute determinant. Adding any nonzero row of $Bc$ to the tree rows gives a maximal minor of modulus three. Reduction of $c$ gives a nonzero kernel modulo three. Hence the Smith factors are $1^{22},3$.
+ 
+For an independent maximal minor, take all occurring triangles avoiding 7, omit the indicated rows and retain lexicographic order. The table gives absolute determinants. Root orbits count inequivalent eligible choices of the distinguished label.
+\par\begin{tabularx}{\linewidth}{@{}l X rrr@{}}
+\toprule\head{Type}&\head{Omitted triangles}&\head{Minor}&\head{Root orbits}&\head{Edges after tree}\\\midrule
+I&None&3&4&20\\
+II&026&3&3&20\\
+III&026&3&5&20\\
+IV&015, 026, 036&3&1&21\\\bottomrule
+\end{tabularx}
+\sub{The free part vanishes}
+Contract the seven edges incident to vertex 7. In each triangle listed in the \texttt{pi1} sequence in \texttt{ref12a/certificates.txt}, two edges are already trivial, forcing the third to be trivial. Each list exhausts the remaining edges. Thus $\pi_1=0$. The face counts give Euler characteristic one and full column rank gives $H_3=0$. Consequently $H_2$ has rank zero. Additional lower faces can change this last conclusion.
+\sub{An independent search for missing cases}
+A third implementation checked all 114,816,783 sign choices on the 150,816 support orbits before the original preliminary pruning. The budget kept 252,593. Integer elimination on the full boundary found zero qualifying cases through 22 and 13 at 23. All 26 relabellings in the two earlier searches passed. The root orbits above sum to 13.
+\warn{Rigidity hypothesis.}{The link of vertex 5 in Type I has face counts $(7,17,13)$ and is connected. Its ternary two-cycle space has dimension two. A proof requiring every link to be a circuit would fail. Section 12.2 needs minimality only under deletion with the retained coefficients fixed.}
+\clearpage
+\sectiontitle{12.4A\quad LINK AND COVER}{Why the coefficients must be retained}
+Work in the Type I labelling of the rigidity supplement. For the link at vertex 5 put
+\[
+\begin{aligned}
+ A&=-034+037-046-067+347,\\
+ B&=\phantom{-}136-137-146+147-367,\\
+ C&=-246+247-267 .
+\end{aligned}
+\]
+Increasing orientations give $\partial A=\partial B=\partial C=-46+47-67$. Edges occurring twice connect all triangles within each group. They force every cycle on these triangles to have constant relative coefficient within each group. Hence the cycle space over $\F_3$ consists of $aA+bB+cC$ with $a+b+c=0$. It has dimension two. The chain $A-B$ is a proper cycle. Yet only the empty and complete subsets of $A+B+C$ are cycles when the given coefficients must stay fixed.
+
+\sub{Why passage to a cover is legitimate}
+To construct the covering cocycle directly, take a nontrivial rational
+class, normalize to zero on a spanning tree, clear denominators and
+divide by the gcd of the integer edge values. The tree spans each
+sheet and a nonzero residue joins all three. Every lifted star is a
+copy of its original. A retained subcycle contains all incident facets
+at every vertex it meets and hence the whole lifted chain. Projecting
+that chain may give zero in characteristic three. No division by the
+degree occurs.
+
+
+\sub{A linear bound without a size restriction}
+For an inclusion-minimal generated family carrying torsion at prime $p$, the stress argument in the geometry supplement R07 gives
+\[
+ f\ge\begin{cases}3r-3 & p=3,\\3r-1 & p\ge5.\end{cases}
+\]
+To reach the required link hypothesis split each retained decomposition, replacing one vertex by two. Identifying them maps the new top chain basis bijectively to the old one up to signs, so rational independence and the full modular line persist. Vertex count increases and cannot exceed $4f$. The final bound implies the same bound at the original vertex count. The supplement proves the stress estimate after splitting.
+
+\src{For the rigidity hypothesis see \href{https://arxiv.org/pdf/math/0505334}{Nevo, Section 2, Theorem 2.2}. R07.2 gives the explicit link, a second argument by gluing stars, and the precise coefficient convention. The active vertex labels used in this example are those of R07, type I.}
+
+\clearpage
+\sectiontitle{12.5\quad NEW EXTENSION}{One calculation excludes every larger prime}
+\note{Computer-assisted theorem.}{For a finite simplicial complex with at most 23 tetrahedra, the odd part of the torsion in integral $H_2$ is trivial or cyclic of order three. The latter requires 23 tetrahedra and one of the four generated supports of 12.3. The statement permits extra lower faces. It makes no exclusion of 2-torsion in other examples.}
+\sub{Which parts of the reduction use three?}
+Suppose some prime $p\ge5$ occurs. For this fixed prime minimise the size of a nonliftable cycle globally, then maximise the number of active vertices. Rational independence, fixed-coefficient minimality in links, vertex splitting and the four-neighbour replacement in 12.1 use only field arithmetic and the ability to push an integral lift back. In the replacement the four coefficients form a scalar multiple of a tetrahedral boundary. Use that scalar for the new facet. The triple cover in 12.2 comes from a rational first Betti number through a map to $\Z$, followed by reduction modulo three. Its sheet count is independent of the coefficient field. Lift the actual coefficients in $\F_p$ and use the same fixed-coefficient rigidity theorem.
+ 
+There is one essential change. Lift the nonzero facet coefficients by their signed least residues $c_j$ and set $Y=Bc/p$. This integral cycle is nonzero by rational independence. At any row of multiplicity two, the signed sum has modulus at most $p-1$ and is divisible by $p$. It vanishes. No row has multiplicity one in the generated support. Thus at least four triangles have multiplicity at least three. In the equality case they still form the boundary of a tetrahedron. All incidence and stress estimates of 12.2 apply, so at most eight active vertices remain.
+\sub{A necessary determinant condition}
+Use label 7 as in 12.3. Let $t$ be the number of facets avoiding 7, with $1\le t\le11$. Their oriented boundary matrix $A$ has $b$ incident rows and $m$ rows of multiplicity at least two. Write $Z$ for the incident rows where the avoiding chain has boundary zero modulo $p$. These rows must be multiply covered because every coefficient is nonzero. The remaining $b-|Z|$ rows need cone facets. Hence
+\[
+ t+b-|Z|\le23,\qquad \operatorname{rank}_{\Q}A_Z=t,\qquad
+ |Z|\ge L_*=\max(t,t+b-23).
+\]
+Indeed a rational dependence on $Z$ could be completed by the available cones, contradicting rational independence. Choose a rational row basis and extend it within $Z$ to $L_*$ rows. Their matrix has rational rank $t$ and a nonzero kernel modulo $p$. Thus \emph{every} nonsingular $t$-minor of these rows must be divisible by $p$. Testing one such minor on each possible full-rank row set suffices for exclusion.
+\clearpage
+\sectiontitle{12.6\quad AUDIT}{A finite check with two implementations}
+\sub{Search and coverage}
+On seven labels select $t$ of the 35 tetrahedra. Relabelling changes the boundary matrix by row and column permutations and signs. It preserves the property that all maximal minors vanish modulo a given prime. Discard a support only when $m<L_*$ or its multiply covered rows together have rank below $t$. For each remaining support take every $L_*$-subset of those rows and test its rank. The two programs agree on the following counts. The first four sizes contribute 52 orbits and no surviving support.
+\par\begin{tabularx}{\linewidth}{@{}rXrrrr@{}}\toprule
+$t$&\head{Orbits}&\head{Survive}&\head{Row sets}&\head{Full rank}&\head{Factor $\ge5$}\\\midrule
+5 &137&2&2&2&0\\
+6 &509&15&60&33&0\\
+7 &1,760&130&1,082&423&0\\
+8 &5,557&881&18,773&5,537&0\\
+9 &15,709&2,638&215,092&48,679&0\\
+10 &39,433&6,314&1,046,850&275,978&0\\
+11 &87,659&11,312&2,841,038&1,145,039&0\\\midrule
+All&150,816&21,292&4,122,897&1,475,691&0\\\bottomrule
+\end{tabularx}
+\sub{Exact arithmetic}
+Each column has Euclidean norm at most two, so each chosen minor has modulus at most $2^{11}=2048$. The program \texttt{odd.cpp} augments smaller representatives and removes permutation orbits. Fraction-free elimination computes an absolute minor. The program \texttt{cross.cpp} uses labelled supports, degree ordering and elimination with the opposite pivot direction modulo the prime 4099. The least absolute residue gives the true absolute determinant because $4099>2(2048)$. Both check orbit coverage against $\binom{35}t$ for each $t$, totalling 703,680,423 labelled supports.
+ 
+For every full-rank row set the selected determinant in each run becomes one after removing factors two and three. No candidate can carry $p\ge5$. Together with the four Smith certificates this proves the proposed exclusion subject to the geometric reduction and code. A minor divisible by three alone would be insufficient evidence for a ternary cycle.
+\warn{Scope of the cross-check.}{The first two implementations share the reduction. Section 12.6A gives a separate check of the short census. Section 12.6B uses additional geometry and a larger search to reach 29.}
+\src{Reproduction files in \texttt{code12} include both C++17 sources, output tables and empty exception logs. Compile with assertions enabled.}
+
+\clearpage
+\sectiontitle{12.6A\quad INDEPENDENT CERTIFICATE}{Checking a basis instead of every minor}
+For all seven-label support representatives, a separate checker verifies
+canonicality under every permutation, distinctness and the sum of
+orbit sizes at each \(t\). On each support with at least \(L\) repeated
+rows, a node \((P,R)\) covers all \(L\)-sets \(S\) between \(P\) and \(R\).
+Certify deficiency on \(R\), or provide a nonsingular \(t\)-row basis
+\(J\) satisfying \(P\subseteq J\subseteq R\). The basis certifies
+all \(\binom{|R|-t}{L-t}\) supersets in the node. Partition the other
+sets by the first omitted row of \(J\setminus P\), requiring all earlier
+ones. Start with \(P=\varnothing\) and all repeated rows available.
+This gives a disjoint exhaustive recursion.
+
+The bound \(2^{11}=2048\) on absolute minors makes elimination modulo
+\(8191\) exact for ranks and absolute determinants. The \(870{,}375\)
+certified bases have absolute determinants \(1,2,3,4\) with respective
+frequencies \(796{,}026,74{,}298,50,1\). They cover \(1{,}475{,}691\)
+full-rank sets. Each prime \(p\ge5\) is excluded, since an actual
+modular dependence would force every basis determinant on its zero
+rows to be divisible by \(p\). The \(50\) bases of magnitude three
+cover \(52\) sets. Testing the ternary signs and actual cone budget
+yields the same thirteen rooted records. A separate scan before
+row pruning recovers the same support and sign masks.
+
+\sub{Homotopy at the first threshold}
+For each of the four types, the tree of double triangles can be chosen
+once by scanning triangles lexicographically and accepting a pair of
+tetrahedra whenever it joins two components. Removing any one open
+tetrahedron and rooting the tree there permits \(22\) elementary
+collapses in parent-before-child order. The remainder is independent
+of the root. The common sequence in the supplementary certificate
+collapses it onto the sphere supporting \(Y=\partial c/3\).
+Since \(c=\epsilon F+c'\) implies
+\(\epsilon\partial F=3Y-\partial c'\) in the puncture, the attaching
+map has degree \(3\) up to sign. Thus \(K\simeq M(\mathbb Z/3,2)\).
+
+At equality the \(23\) tetrahedra exhaust the ambient budget. Any
+four-simplex would give a rational dependence. In the component \(X_0\)
+containing \(K\), let \(A\) be generated by the extra faces. Then
+\(A\cap K\) has dimension at most one, so its map into the simply
+connected \(K\) is nullhomotopic. Homotopy invariance of attachment
+along a CW subcomplex gives \(X_0\simeq K\vee(X_0/K)\).
+The quotient and all other components have dimension at most two,
+so only free summands can be added in second homology.
+
+
+\src{See R07, including the collapse orders and the independently regenerated orbit and sign records. The verifier rejects a missing orbit and a modified sign. The number of tested bases differs from the number of row sets that they certify.}
+\clearpage
+\sectiontitle{12.6B\quad SHARP THRESHOLD}{Fourteen smallest supports for five-torsion}
+
+\noindent\textbf{Theorem (computer-assisted).}
+Let $X$ be a finite simplicial complex with at most 29 distinct three-simplices,
+counting those contained in higher faces. If $H_2(X;\mathbb Z)$ contains an
+element of prime order $p\ge5$, then $p=5$ and there are exactly 29
+three-simplices. Their generated subcomplex is, up to relabelling, one of
+the fourteen eight-vertex complexes in Supplement P (R08), page 13.
+Conversely all fourteen have $H_2\cong\mathbb Z/5$, trivial fundamental
+group and homotopy type $M(\mathbb Z/5,2)$. There are twelve with face
+vector $(8,28,50,29)$ and two with $(8,27,49,29)$.
+
+\sub{Proof with finite details in Supplement P}
+Fix $p\ge5$ and reset the budget to 29. As in 12.5, minimize the support of a nonliftable cycle globally at this prime, then maximize its vertex count. Only the maximizer needs the link condition. For each nonzero multiplier take
+its centered lift $c_b$ and form $Y_b=\partial_3 c_b/p$. Write
+$q_T=m_T-2$, $E=\sum_Tq_T$ and $h_v=\sum_{T\ni v}q_T$. If the defects
+span one rational line, injectivity makes the lifts proportional.
+Normalizing first one coordinate and then another to magnitude one
+shows that all magnitudes agree. A sign lift gives $E\ge4(p-2)$.
+Otherwise take two independent defects. They need at least seven
+triangles, and $E$ is even. In both cases
+\[
+ E\ge8,\qquad \sum_v\lfloor h_v/3\rfloor\ge8.
+\]
+For the second inequality, independent link cycles require at least five
+edges. Five unit charges would yield $K_4$ minus an edge, contradicting
+even charge around every edge of $X$. Hence a link of rank two costs at
+least six. Summing link ranks gives at least eight, as proved on page 5
+of Supplement P.
+
+For $r\ge9$ the eleven-sheet cover gives $b_1=0$ whenever $e<4r$.
+At the sole exception $r=9,e=36$, three independent binary cohomology classes would give a nonzero word supported on at most 17 of the 30 missing triangles.
+The edge and vertex capacities exclude it (Supplement P, page 7).
+The stress bounds then leave at most ten vertices. The ten-vertex case
+with 33 edges has a forbidden separation. With 34 edges Section 12.6D gives a shorter exclusion. At nine vertices none of the 854,602 covers through 29 has both
+full rational rank and a rank drop at $p\ge5$.
+
+On at most eight vertices the cone search allows padding by unused labels and tests every avoiding support through size fourteen, without imposing link minimality. Testing integer minors before
+reducing at their candidate primes gives no obstruction through 28 and
+27 records at 29, all for five. Full relabelling gives fourteen supports.
+The arithmetic, coverage checks and positive certificates are in
+Supplement P, pages 9--13, and its reproducibility archive. \hfill$\square$
+
+
+\clearpage
+\sectiontitle{12.6C\quad CLASSIFICATION}{How the fourteen types are distinguished}
+A support is identified up to relabelling of its eight active vertices. For each type divide $8!$ by the size of its automorphism group. The resulting total counts labelled supports on a fixed set of eight vertices. A different choice of cone point may generate the same support.
+
+\begin{center}\small
+\begin{tabular}{lrrrr}\toprule
+Types & Edges & Triangles & Symmetries per type & Labelled total\\\midrule
+1--3, 11--12 &28&50&2&100,800\\
+4--10 &28&50&1&282,240\\
+13--14 &27&49&1&80,640\\\midrule
+All fourteen &&&&463,680\\\bottomrule
+\end{tabular}
+\end{center}
+For example, one representative of type 1 has the following facets, in increasing orientations.
+\begin{center}\small\ttfamily
+0123 0124 0135 0145 0236 0246 0357 0367 0457 0467\\
+1235 1236 1247 1257 1267 1346 1347 1357 1456 1467\\
+1567 2345 2347 2367 2456 2457 2567 3456 3567\\
+\end{center}
+\sub{What a positive example proves}
+For each representative the integer triangle-by-tetrahedron boundary has Smith factors $1^{28},5$. The listed generator modulo five has full support. Trivializing the remaining edges after a spanning tree contraction proves simple connectivity. Euler characteristic one and rational injectivity leave no free second homology.
+
+To see the homotopy conclusion, represent a generator by a sphere using Hurewicz. Five times that element is nullhomotopic. Extend the sphere map across the degree-five attaching cell of $M(\Z/5,2)$. The resulting homology isomorphism between simply connected CW complexes is a homotopy equivalence. The argument for the generated support does not constrain the homotopy type after arbitrary lower-dimensional faces are added.
+
+\sub{Why a single determinant can mislead}
+In the five-primary rows of \texttt{checks/cones-factors.csv}, all 37 selected minors have absolute value five. The full boundary has a rank drop modulo five in 27 cases. In the other ten it has none. Take the minor magnitude as the record and the rank drop as the question. The fibre at five contains both answers. By \hyperlink{praIII}{[PRA3, Proposition~1.12.2]}, a rule using that magnitude alone must abstain there to avoid error. Smith reduction supplies the missing distinction.
+\note{Open endpoint.}{For $p\ge7$ at least 30 tetrahedra are necessary. The argument supplies no construction at 30. The minimum for seven remains open.}
+\src{Supplement P gives the reduction and finite counts. In the R08 archive, \texttt{results/types.csv} records every facet and modular coefficient. The field \texttt{prior} connects the representatives to earlier names. The 27 hits give 23 rooted isomorphism types, of which 19 occur once and four twice. Forgetting the root gives the fourteen types above.}
+
+\clearpage
+\sectiontitle{12.6D\quad SEPARATE EXCLUSION}{A short test on ten vertices}
+The remaining ten-vertex case in Section 12.6B can be removed without choosing sets of triangles or tetrahedra. We use the reduction of Supplement P through the exclusion of 33 edges. At 34 edges there are 54 triangles, 29 tetrahedra and excess $E=8$. The four-dimensional rigidity stress space has dimension $34-40+10=4$. For each vertex $i$ let $g_i$ be its degree, $\ell_i$ the number of edges in its link and $s_i=\ell_i-3g_i+6$.
+
+Here $h_i\equiv s_i\bmod 3$ since $h_i=3\deg_{\rm tet}(i)-2\ell_i$. The sum of the $h_i$ is $3E=24$ and $\sum\lfloor h_i/3\rfloor\ge8$, so all residues vanish. As $0\le s_i\le4$ and $\sum s_i=18$, six vertices have $s_i=3$. Call their set $A$ and the remaining four $B$.
+
+\sub{The six vertices of $A$ span a clique}
+For $v\in A$, its link needs $3g_v-3$ edges. Thus $g_v\ge6$ by the degree-five lower bound and simplicity. Its star has $4g_v-3$ edges. Put $k=9-g_v$. The $k$ non-neighbours need at least $5k-\binom{k}{2}$ edges outside that star. Only $4k+1$ are available. For $k=1,2$ equality forces every non-neighbour to have degree five.
+
+Two nonadjacent members of $A$ would therefore both have degree six. Each star supports at least three independent stresses by the trivial motion bound on its rigidity rank. Extended by zero, these subspaces intersect in dimension at least $3+3-4=2$. All common stresses live on at most six common neighbours. Even the complete graph on six generic points in dimension four has only $15-(24-10)=1$ stress. This proves the claim.
+
+\sub{A local obstruction to deleting triangles}
+Sort the six nonempty neighbour masks on $B$ by relabelling $A$. With $z$ cross edges, choose $y=19-z$ of the six possible edges in $B$. Here $y\ge1$ since $z+2y\ge20$. Let $N$ be the number of graph triangles and $b_i$ the number through $i$. To obtain the required links, delete $d_i=b_i-3g_i+6-s_i$ triangles through $i$. For any independent set $I$ and its open neighbourhood $N(I)$,
+\[
+  2\sum_{i\in I}d_i\le\sum_{j\in N(I)}d_j .
+\]
+Each deletion touching $I$ consumes two incidences in its neighbourhood.
+
+\begin{center}\small
+\begin{tabular}{lr@{\qquad}lr}\toprule
+Test & Remaining & Test & Remaining\\\midrule
+Sorted masks and edges &177,056 & $0\le d_i\le N-54$ &36\\
+Minimum degree five &54,890 & Singletons &6\\
+$N\ge54$ &5,424 & Nonadjacent pairs &0\\\bottomrule
+\end{tabular}
+\end{center}
+\src{The finite loop in \texttt{ten.py} uses only elementary graph counts. The nine-vertex and cone exclusions still require Supplement P.}
+
+\clearpage
+\sectiontitle{12.6E\quad POSITIVE CERTIFICATES}{One presentation for all fourteen supports}
+Use the abelian presentation with one generator per oriented tetrahedron and one relation per triangle, i.e.\ $\operatorname{coker}\partial_3^T$. Transposition preserves nonzero Smith factors. The torsion therefore agrees with that in $H_2$, since $\operatorname{im}\partial_2$ is free.
+
+Join two tetrahedra when they share a triangle incident to just those two. Its relation identifies their generators up to sign. Propagate signs on a spanning tree of each component and check the remaining double triangles. For odd primes, a sign conflict would force a zero coordinate on every modular kernel vector, impossible on a full-support vector. The tree eliminations are integral unit pivots.
+
+\sub{The relations that force five}
+For the fourteen lists of Supplement P the graph has two or three components. After signs are chosen, all lists contain the relations
+\[
+ 2x-y=0,\qquad x+2y=0.
+\]
+Types 5, 7, 8, 9 and 10 also have a singleton component with generator $z$ and the relation $2x-z=0$. All other rows are zero or, up to sign, repeats or one of $3x+y,\ x+y+z$. Thus $y=2x$, also $z=2x$ when present, and the sole remaining restriction is $5x=0$. Sending $x$ to $1\bmod5$ verifies that no further relation kills it. In the four ternary lists a single component remains and its nonzero relations are $\pm3x$. These computations use only the incidence lists. The supplied checker reconstructs the signs without using the archived modular coefficients.
+
+\sub{A structural reason for the factor five}
+More generally assume rationally independent columns, a full-support kernel vector modulo $p\ge5$ and only double and triple triangles. If $b$ components survive the double rows then $p\le 5^{b/2}$. Indeed a triple supported on only one component gives $\pm1$ or $\pm3$ there and is impossible. A row using two components must have magnitudes $2,1$ because cancellation would leave one entry. A row using three has norm $\sqrt3$. All norms are at most $\sqrt5$. A nonsingular $b$-row minor exists and is divisible by $p$. Hadamard gives the bound. At $b=2$ equality forces orthogonal rows of norm $\sqrt5$, equivalent up to signs and exchange to the pair displayed above. This argument alone does not cover quadruple triangles.
+
+\sub{A direct test for distinct types}
+Let $m_e$ count tetrahedra at edge $e$. The relabelling invariant $\sum_F(\sum_{e\subset F}m_e)^2$ gives, in five-torsion type order,
+\[
+\begin{array}{rrrrrrr}
+44056&44526&43878&44878&44540&44188&45312\\
+45326&45672&45686&46006&46026&46828&46020 .
+\end{array}
+\]
+\src{Distinct integers separate this list. Completeness still relies on the exclusion and orbit counts. See \texttt{presentation.py} and the signed groups and witness triangles in \texttt{presentations.csv}.}
+
+
+\clearpage\normalsize
+\sectiontitle{12.7\quad MINIMALITY}{A certificate using only singleton and pair cuts}
+Let \(B\) have the \(m\ge2\) selected oriented simplex boundaries as columns. Use the subcomplex they generate and fix a prime \(p\). Put
+\[
+ K=\ker(B\bmod p),\qquad L=(\ker_{\Z}B)\bmod p .
+\]
+Then \(K/L\) is the order-dividing-\(p\) subgroup of the integral homology one degree lower. Indeed \(x\) maps to \([B\widetilde x/p]\) using an integral representative. Changing it adds a boundary. A zero class permits subtracting \(p\) times a chain to obtain an integral cycle. Conversely every cycle killed in homology by \(p\) arises this way.
+
+For a linear code \(C\) write \(C_S\) for its subcode supported in \(S\). Form \(T_C=\sum_{v\in C}\bigotimes_i e_{v_i}\). The logarithm base \(p\) of its matrix rank across \(S\) is
+\[
+ \ell_C(S)=\dim C-\dim C_S-\dim C_{S^c}.
+\]
+Indeed nonzero row supports are disjoint or identical by translation within the code, giving one rank-one block per coset of \(C_S+C_{S^c}\). Put \(\Delta(S)=\ell_K(S)-\ell_L(S)\).
+
+\sub{Proposition \quad A pivot test}
+For a simplex boundary matrix, the following are equivalent.
+\begin{enumerate}
+\item The selected family carries \(p\)-torsion and no proper subfamily carries it.
+\item \(L=0\) and \(K\) is a line with a generator nonzero on every coordinate.
+\item \(\Delta(S)=1\) for every nonempty proper cut.
+\item \(\Delta(S)=1\) for all singletons and all pairs containing a fixed pivot.
+\end{enumerate}
+\textit{Proof.} Minimality forces every nonliftable vector to have full support. A nonzero liftable vector could be subtracted with a suitable multiplier to cancel one coordinate. With \(L=0\) the same cancellation excludes two independent vectors. This proves 2. Conversely a full-support null line leaves no modular cycle on any proper subfamily, and its tensor has rank \(p\) across every genuine cut.
+
+For the converse from 4, every single boundary column is nonzero and two different simplex columns have different supports, hence are independent over any field. Thus for these small sets the cut logarithms are the dimensions of the projected codes. Singleton differences force \(L=0\) and every coordinate projection of \(K\) to be onto. The tested pair projections each have dimension one, so every coordinate is a nonzero multiple of the pivot. This proves 2. If \(m=2\), the two columns are independent and all four conditions fail. \hfill\(\square\)
+
+\src{For 23 columns one needs 45 specified cuts in place of 4,194,303 possible cuts up to complement. The ordinary null-line criterion is simpler if the full matrix is available. The cut test is useful when only projections are accessible.}
+
+\clearpage
+\sectiontitle{12.8\quad HIGHER LIFTS}{Which torsion exponent does the tensor detect?}
+Let \(K_j\subseteq\F_p^m\) be the reductions modulo \(p\) of the solutions to \(Bx=0\bmod p^j\), with \(j\ge1\). These nested subspaces include \(L\) and start at \(K_1=K\). For the nonzero invariant factors \(d_i\) of \(B\),
+\[
+ \dim K_j-\dim L=\#\{i:p^j\mid d_i\}.
+\]
+In Smith coordinates the free variables survive every lift. A nonzero diagonal entry \(d_i\) allows arbitrary residues modulo \(p\) exactly when its valuation is at least \(j\). Changes of integral basis are invertible at every level, proving the formula.
+
+\sub{Corollary \quad A geometric sum over all levels}
+Under the minimality conditions in 12.7, exactly one nonzero Smith factor has positive \(p\)-valuation \(a\). Hence \(K_j=K_1\) for \(1\le j\le a\) and \(K_j=0\) after that. Place the columns at planar points \(x_i\) with hull half-perimeter \(D>0\), using length for a segment. Group factors at coincident points. For each whole-plane functional \(H\) of \emph{Arithmetic tensor geometry} one obtains
+\[
+ \boxed{\quad \sum_{j\ge1} H(T_{K_j};x)=aD\log_2 p .\quad}
+\]
+A full-support null line is a shared \(p\)-valued index up to local basis permutations. Use ATG Theorem 1.1 at each nonzero level. Equivalently, ATG Theorem A.1 integrates the constant nontrivial cut logarithm over projections. The zero code gives a simple tensor of value zero. A single level cannot distinguish exponents one and two. The sum uses the entire lifting test.
+
+{\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
+\head{Supports}&\head{Columns}&\head{Prime}&\head{Levels}&\head{Value for unit triangle}\\\midrule
+All four types in 12.3&23&3&1&\(1.5\log_2 3\)\\
+Five-torsion examples A and B&29&5&1&\(1.5\log_2 5\)\\\bottomrule
+\end{tabular*}}
+Each example uses all three positions. Direct integer Smith computations and full-support checks are supplied in \texttt{code/topology.py}. The two five-torsion examples are types 11 and 12 of Section 12.6B. All fourteen minimal five-torsion supports have valuation one.
+
+\sub{A failure outside minimal support}
+Take the ordered staircase triangulation of the first ternary example times an interval. This product retracts onto the bottom. In the cut separating the bottom tetrahedra from the rest, the same nonzero quotient class is represented on either side. Writing \(t=\dim(K/L)\) and \(t_S=\dim\operatorname{im}(K_S\to K/L)\) gives \(\Delta(S)=t-t_S-t_{S^c}=-1\). On 244 tetrahedra the two cut logarithms are 22 and 23. Inclusion of codes alone therefore gives no nonnegative comparison.
+
+\src{ATG refers to OpenAI, \emph{Arithmetic tensor geometry}, December 2026 preprint. This geometric interpretation does not lower-bound the number of tetrahedra. The earlier finite classifications retain their stated computational dependencies. Sections 12.7--8 were prepared with AI assistance.}
+
+\clearpage
+\renewcommand{\series}{12\quad TORSION}
+\sectiontitle{12.9\quad DIMENSION LAW}{The cost of order-three torsion}
+Let $F_d(3)$ be the minimum number of $d$-simplices in a finite complex whose integral $H_{d-1}$ contains an element of order three. Higher faces have no effect on this homology group. The result below improves the sufficient onset from 54 in investigation 45 to 19. It is separate from the four equality cases in dimension three.
+
+\note{Computer-assisted theorem.}{For every $d\ge19$, $F_d(3)=8d-1$. The argument uses the order-eight minor computation and new inequalities on the neighbours of a large group of faces. The endpoint $d=19$ is proved in 12.15. Section 12.16 records the exceptions in dimensions four and five.}
+
+\sub{Reductions and the external mathematical input}
+The quotient of the cokernel of the simplicial boundary by $H_{d-1}$ is free, so Smith form detects the required torsion by a rank drop modulo three. Equivalently a modular cycle has no integral cycle lift. Choose a shortest such cycle $z$ and restrict to its support. A dependence on a proper subset could be scaled to cancel one term of $z$. Both shorter parts lift by minimality, a contradiction. Hence the modular kernel is a line and the columns are rationally independent. Otherwise a primitive integral cycle would span the line modulo three.
+
+For $f$ facets on $n=d+1+m$ vertices, we use $f\ge dm+2$. Here is the argument for any cycle minimal under deletion with coefficients retained. Split any vertex whose link has a proper retained subcycle by coning its two parts to different copies. The cycle stays closed. A smaller retained subcycle would project to one before splitting. Splitting increases $n$ and terminates because there are only $(d+1)f$ incidences.
+
+After splitting, Fogelsanger's minimal-cycle rigidity theorem gives the edge bound $e\ge(d+1)n-\binom{d+2}{2}$. For $d=2$, $3f\ge2e$ suffices. For $d\ge3$, sum the inductive bounds $(d-1)(\deg v-d)+2$ on the vertex links. This gives
+\[
+ (d+1)f\ge 2(d-1)e-(d+1)(d-2)n\ge(d+1)(dm+2).
+\]
+Use the original $n$ to obtain the desired inequality.
+
+\sub{Cone over a largest vertex star}
+Choose $v$ missing the fewest facets, say $t$. Write $R$ for the part avoiding $v$. With $v$ first in the orientation, $z=R-v*\partial R$. Thus $f=t+|\operatorname{supp}(\partial R)|$, computed modulo three. On the rows $J$ where $\partial R$ vanishes, the avoiding boundary matrix has rational rank $t$ since any kernel there extends by coning. Its modular kernel contains the full support vector of $R$. The avoiding columns are connected through shared ridges since components would yield separate cycles. Here $t>0$ because $R=0$ implies $z=0$. A ridge is a codimension-one face of a facet.
+\src{Rigidity input and coefficient convention are discussed in \href{https://arxiv.org/pdf/math/0505334}{Nevo, Theorem 2.2} and \href{https://sites.math.washington.edu/~novik/publications/manifolds-bdry.pdf}{the discussion of minimal cycles around Theorem 5.7}.}
+
+\clearpage
+\sectiontitle{12.10\quad FINITE INPUT}{One minor gives the slope and intercept}
+Select $t$ independent rational rows in $J$. Their determinant is a nonzero multiple of three. A smallest such simplicial boundary minor has no singleton row or column by expansion. Its columns are connected by ridges, since a block decomposition gives a smaller qualifying block. Deleting vertices common to every column preserves all repeated incidences up to signs. Each removed vertex deletes one singleton per column. A spanning tree changes one label per edge. Each label of the starting column must disappear and each additional label must enter. Thus a reduced family has width at most $t-1$ and at most $2t-2$ labels.
+
+\sub{Recomputed census of reduced families}
+Build all connected families starting from one empty column. Grow a spanning tree one exchange at a time. A deleted vertex is an existing vertex or a formerly common vertex restored to every old column. Its replacement is an existing nonmember or one new vertex. The two new labels, if needed, differ. Every prefix after stripping common vertices is covered because one exchange can lose at most one common vertex. Relabel equivalent families and test all selections of $t$ repeated rows. The supplied C++ program uses refinement, branching on ties and exact fraction-free determinants.
+\begin{center}\small
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}rrrr@{}}\toprule
+Order&Families&Minors&Nonzero multiples of three\\\midrule
+1--5&67&320&0\\
+6&496&6,504&0\\
+7&7,881&162,881&0\\
+8&193,570&4,818,161&1\\\bottomrule
+\end{tabular*}
+\end{center}
+The exceptional columns and selected rows as bit sets, where bit $i$ denotes vertex $i$, are
+\[
+ (54,58,85,89,105,106,108,116),\qquad (42,50,52,73,81,84,100,104).
+\]
+A separate calculation by cofactor expansion gives determinant $3$. Testing the $3^8$ vectors gives just the zero vector and the two signs of $(1,-1,-1,1,-1,-1,-1,1)$, with 15 nonzero full boundary rows for the latter. The reduced width is four. Each added common label contributes eight distinct singleton rows. Appending $d-3$ common vertices and coning costs $8+15+8(d-3)=8d-1$. Injectivity on the selected rows excludes an integral lift. Every $t=8$ case reduces to that minor, and its coefficient vector must be one of the two signs just found.
+
+\sub{The remaining range}
+Suppose $f\le f_*=8d-2$. Then $m\le7$. Averaging missed incidences yields
+\[
+ 9\le t\le\lfloor fm/n\rfloor\le\left\lfloor7f_* /(d+8)\right\rfloor\le55.
+\]
+Write $S=t(d+2)-f$ for the savings from repeated ridges, and $b=t(d+2)-f_*$ for the required savings. Each ridge of multiplicity $a$ saves $a$ if its sum vanishes modulo three and $a-1$ otherwise. Singletons save zero. At least one zero row must have multiplicity at least three. Otherwise the modular signs lifted to $\pm1$ solve every zero row over the integers, violating rational injectivity.
+\src{Section 12.11 gives two further implementations. The connected-family generator of investigation 45 is also retained with its original enumeration convention.}
+
+\clearpage
+\sectiontitle{12.11\quad INDEPENDENT CENSUSES}{Recovering the minor without growing facets}
+A second search starts directly from the bipartite graph of a selected square submatrix. It uses no list of simplicial families. At a first qualifying order $t$, each node has degree at least two by cofactor expansion. A nonzero determinant gives a perfect matching, so every component is balanced. Two components would put the prime in a smaller square block. Thus the selected graph is connected.
+
+\sub{From incidence to simplices}
+Two columns share at most one row, since a shared ridge is their intersection. If all rows have degree two then all columns do as well. A connected cycle gives only two permutation terms in the determinant and cannot qualify. A row of degree $t$ precludes a second row of degree two or more. Fix a row of maximum degree $h$ on the first $h$ columns, $3\le h<t$. Enumerate the other row neighbourhoods with degrees $2,\ldots,h$, never reusing a column pair. Identify graphs by exact relabelling within equal invariant groups.
+
+A reduced simplex vertex occurs in a nonempty proper subset $B$ of columns. It occurs in precisely the rows whose neighbours all belong to $B$, by intersection. Mark the incidences crossing from $B$ to a row lacking the vertex. They form a matching. A column can drop that vertex only once and a row can acquire it by only one extension. Connectivity makes the matching nonempty. Every incidence is marked exactly once, by the label dropped between the two simplices.
+
+Enumerate exact covers by these matchings. The resulting label sets determine candidate simplices. Check equal widths, distinct rows and columns, and the full containment matrix, including all zeros. Compute the signed determinant by summing partial permutations over subsets. Every smallest example occurs, even if a symmetry produces duplicate candidates. At order eight, 4,067 support orbits give 8,500 covers and 3,066 valid embeddings. One qualifies. A permutation of its seven labels gives the pair in 12.10.
+
+\sub{A third route reproduces the full histogram}
+Place the columns at the nodes of each unlabelled spanning tree. A reduced label present at nodes $B$ supplies the directed edges leaving $B$. Each of the $2(t-1)$ oriented tree edges needs precisely one such label. Conversely an exact cover makes adjacent sets differ by exchanging a single label. Reject duplicate columns, identify families up to relabelling and test all selections of repeated rows. Trees arise by adding a leaf in every position and comparing exact rooted tree forms.
+
+At order eight the 23 trees give 17,689,967 covers and the same 193,570 families as in 12.10. Across all orders the two full searches agree on all 159 histogram rows. A separate cofactor expansion checks each of the 6,185 entries of magnitude above one in each list. The multisets agree on 4,864 orbits of column and row pairs.
+\src{Reproduction programs in \texttt{reviews/minor/} are \texttt{cutcheck.cpp}, \texttt{treecheck.cpp} and \texttt{compare.py}. The focused search counts embeddings and the other two count all row selections on each column family.}
+
+\clearpage
+\sectiontitle{12.12\quad LOCAL BOUNDS}{How much can shared faces save?}
+Let $U$ be a $(d+2)$-set avoiding $v$ containing the largest possible number $L$ of avoiding facets. Then $2\le L\le d+1$ by adjacency and rational independence. Indeed $d+2$ such facets would be a whole simplex boundary. Write $r=t-L$ and $A_*=L(L-1)$. Orient the $L$ facets as parts of the simplex boundary. Rows between them are differences. Each exterior facet contains at most one ridge in $U$.
+
+\sub{At least three exterior facets}
+On zero rows, pure internal differences have rank at most $L-1$. Mixed rows number at most $r$. Pure exterior rows have rank at most $\binom r2$ since only repeated rows qualify. This excludes $r=0,1$. For $r=2$, full rank would require equality in all three counts. The internal differences then force equal internal coefficients. Each of the two mixed rows uses one exterior facet. A row using two internal facets would cancel internally and leave a nonzero exterior entry, impossible. Each mixed row therefore determines one exterior coefficient up to sign from the common value. The final exterior difference or sum holds integrally since it holds modulo three. This contradicts full rank.
+
+\sub{A graph bound valid on any subfamily}
+Rebuild this graph from scratch for each subfamily. For every repeated ridge join its incident facets by a star. No edge is repeated since any two distinct facets share at most one ridge. On $s$ facets with $e$ edges the savings are at most $2e$, by $a\le2(a-1)$ for $a\ge2$. For the full family the inequality is strict by the required triple or higher row.
+
+A triangle must lie in the union of two of its facets. Indeed, three pairwise adjacent sets of equal size either contain a common ridge or lie in such a union, and a star has no triangles. Adjacent vertices have at most $L-2$ common neighbours. Summing $\deg x+\deg y\le s+L-2$ over edges and using Cauchy--Schwarz gives
+\[
+ 2e\le s(s+L-2)/2.
+\]
+For any pair, the number of common neighbours is at most $M=\max(4,L-1)$. If they share a ridge there is at most one extra star centre besides those in their union. If they differ in two vertices each, a neighbour chooses one of each pair. A larger difference excludes a neighbour. Counting ordered paths of length two gives $2e(2e-s)\le s^2(s-1)M$.
+
+\sub{The exterior alone}
+Deleting all internal facets reduces savings by at most $A_*+2P_1$, where $P_1$ counts exterior facets with exactly one vertex outside $U$. Pure internal rows cost at most two per pair. A mixed row with $j\le2$ internal and $c\ge1$ external incidences costs at most $2\binom j2+2c$. Sum $c$ over such rows to obtain at most $P_1$. Thus the exterior graph must supply at least $b-A_*-2P_1$ units. The program first uses $P_1\le r$, then its actual value. For the path inequality it substitutes the lower bound on $2e$ only when this exceeds $r$, where the quadratic is increasing.
+\clearpage
+\sectiontitle{12.13\quad LAYER COUNTS}{How the repeated ridges are distributed}
+Let $P_i$ count exterior facets with exactly $i$ vertices outside $U$. The available outside labels, excluding the apex, number $m-2\le5$. Connectivity gives occupied levels $1,\ldots,j$ without gaps, where $j\le5$, and $\sum P_i=r$. Put $P_{j+1}=0$. If $P_1=1$ there is at most one mixed row. Pure internal difference rows have rank at most $L-1$. The pure exterior zero rows must therefore have rank at least $r$. Their modular kernel contains the exterior signs. For $r<8$ this contradicts 12.10.
+
+\sub{Count misses inside the chosen set}
+Let $S_i$ be the savings on ridges with $i$ vertices outside $U$, and $H=\sum iP_i$. Every vertex of $U$ is missed by at least $t$ facets. An avoiding facet at level $i$ misses $1+i$ of them. A coned ridge at level $i$ misses $2+i$. The sum of ridge levels before cancellation is $dH$ since every outside vertex survives $d$ deletions. The exact number of missed incidences inside $U$ is therefore $2f-t+(d+1)H-\sum iS_i$. It is at least $(d+2)t$. Hence
+\[
+  (d+3)t\le 2f_*+(d+1)H-\sum iS_i .
+\]
+An ordering starting with the entire internal family can add each exterior facet adjacent to the prefix. Thus $H\le\sum_{\ell=1}^{r}\min(\ell,5)$, used for a first test with no subtraction.
+
+\sub{Assign a budget to each possible shared ridge}
+Use two units per internal pair and two per level-one exterior facet for the ridges contained in $U$. For the remaining ridges use two per exterior pair at equal or consecutive levels. The resulting budgets are
+\[
+ C_0=A_*+2P_1,\qquad C_i=P_i(P_i-1)+2P_iP_{i+1}\quad(1\le i\le j),
+ \qquad C_{\rm tot}=\sum_{i=0}^j C_i.
+\]
+At level zero a ridge with $u\le2$ internal and $c$ exterior incidences saves at most $u(u-1)+2c$. This also covers singletons. A repeated positive-level ridge saves at most twice its number of pairs. Any row of multiplicity at least three has strict inequality in the corresponding budget, so $S<C_{\rm tot}$.
+
+For the total savings below level $i$ use $B_1=C_0$ and, for $2\le i\le j$,
+\[
+ B_i=\sum_{\ell<i}C_\ell+P_i(P_i-1).
+\]
+Indeed two level-$i$ facets can share a ridge of level $i-1$, whereas an $i,i+1$ pair cannot. Summing the deficits above these prefixes yields $\sum iS_i\ge\sum_{i=1}^j(b-B_i)_+$.
+\src{The program tests these inequalities with integers. A second implementation solves the admissible dimension intervals first, then allocates the same budgets to the earliest possible levels.}
+
+\clearpage
+\sectiontitle{12.14\quad SIGN CONSTRAINTS}{When a triple costs more than it saves}
+Let $\sigma=C_{\rm tot}-b$. A candidate can lose at most $\sigma$ units of its total budget. For this calculation allocate to a level-zero ridge with $u$ internal and $c$ exterior entries the amount
+\[
+                  D(u,c)=u(u-1)+2c+c(c-1).
+\]
+The first two terms come from $C_0$. The last is the budget in $C_1$ for pairs of exterior facets sharing this very ridge. Those pairs cannot share any other ridge, so their budget cannot be used there. Every level-one facet has just one level-zero ridge. No budget is spent twice. This accounting is used only for total loss. The earlier prefix estimate $B_1=C_0$ remains valid.
+
+\sub{A zero row with at least three entries is necessary}
+By 12.10 such a row exists. A positive-level row of multiplicity $a\ge3$ costs $a(a-1)$ and saves at most $a$, losing at least three. At level zero the following are the cheapest possibilities.
+\begin{center}\small
+\begin{tabular*}{.93\linewidth}{@{\extracolsep{\fill}}rrrrr@{}}\toprule
+$u$&$c$&Charge&Maximum saving&Minimum loss\\\midrule
+2&1&4&3&1\\
+1&2&6&3&3\\
+0&3&12&3&9\\
+2&2&8&4&4\\\bottomrule
+\end{tabular*}
+\end{center}
+For fixed $u$ the loss bound increases thereafter. In particular one internal and two exterior incidences cannot be counted at cost four.
+
+If $\sigma\le2$ the high zero row must have $(u,c)=(2,1)$. Two internal entries with identical coefficients in the simplex-boundary orientation cancel, leaving a nonzero exterior entry. Thus the internal signs differ. Every internal pair with opposite coefficients loses at least one unit. In a pure row its sum is nonzero, and in a mixed row $D(2,c)-(2+c)\ge1$ for $c\ge1$. These are distinct rows. A nonconstant sign split loses at least $L-1$ units. Hence no such candidate exists if $L-1>\sigma$. In particular $t=9,L=6,b\ge40$ is impossible, since $C_{\rm tot}\le42$.
+
+\sub{Finite reduction}
+For $20\le d\le61$ the integer loop tests 35,386 triples $(d,t,L)$ and passes 113 to the composition test. All 222,615 layer profiles fail. The final sign test is needed only for $d=20,21$ with $(t,L,P)=(9,6,(3))$. For $d\ge62$, $f\ge t(d+3-t)$ by pair counting. Both endpoints $9,55$ give more than $8d-2$ there, hence so does the full interval by concavity.
+\src{The independent implementation reproduces all entries of \texttt{dimensions.csv}. Its seven surviving rows at $d=19$ are parameters for the following proof, not seven complexes.}
+
+\clearpage
+\sectiontitle{12.15\quad THE ENDPOINT}{Excluding the last seven profiles at dimension 19}
+Here $f_*=150$. Among 465 choices of $(t,L)$, 55 reach the layer test. Of 138,018 profiles, the following seven remain after 12.14. A tuple $P$ lists the positive layer sizes.
+\begin{center}\small
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}rrlrrrl@{}}\toprule
+$t$&$L$&$P$&$b$&$C_{\rm tot}$&$\sigma$&Exclusion\\\midrule
+9&2&$(7)$&39&58&19&Common neighbours\\
+9&3&$(6)$&39&48&9&Even degree sum\\
+9&4&$(5)$&39&42&3&Even degree sum\\
+9&5&$(4)$&39&40&1&Signs\\
+9&6&$(2,1)$&39&40&1&Signs\\
+9&6&$(3)$&39&42&3&Equality case below\\
+26&20&$(2,1,1,2)$&396&398&2&Signs\\\bottomrule
+\end{tabular*}
+\end{center}
+For $L=2$ the full star graph is triangle-free. Strictness of $S<2e$ and the graph bound force $e=20$. At total degree 40 the smallest possible sum of squares is $4\cdot5^2+5\cdot4^2=180$, also the upper bound $9e$. Hence every edge joins degrees four and five. There must be all 20 such edges. Two degree-five vertices have five common neighbours, contradicting the bound four. For $L=3,4$ the exterior graph requires $2e\ge21,17$, respectively. Its upper bounds are $21,17.5$. Evenness excludes both. Three further rows follow from 12.14.
+
+\sub{The case of three level-one facets}
+For $L=6$, unequal signs would lose at least five units. All signs are therefore equal. The required high zero row must lose exactly three units and exhaust the allowance. All other allocations must be tight. Two possibilities remain.
+
+\textbf{One internal and two exterior entries at level zero.} The two exterior facets are $M\cup\{a\}$ and $M\cup\{b\}$ with $M\subset U$, $|M|=d$, and distinct outside labels. To use both remaining exterior pair budgets, the third $M'\cup\{c\}$ must meet both in ridges. If $M'=M$ the original row already has three exterior entries. Otherwise $|M\cap M'|\le d-1$ would force $c=a=b$.
+
+\textbf{A positive-level triple.} The common ridge is $W\cup\{x\}$ with $x$ outside and $W\subset U$ of size $d-1$. The three added labels exhaust $U\setminus W$. Each distinct level-zero ridge $W\cup\{i\}$ has one exterior incidence. With no internal entry it loses two, and with two it loses at least one. Tightness requires exactly one on each. An internal facet omitting a label in $U\setminus W$ contains two of those ridges. Any other contains none. An even total cannot be three.
+
+This excludes all seven profiles. The construction in 12.10 proves $F_{19}(3)=151$ and completes the theorem for $d\ge19$.\hfill$\square$
+
+\clearpage
+\sectiontitle{12.16\quad SCOPE AND REPLICATION}{Where the dimension law stops}
+\sub{An explicit upper certificate at dimension 19}
+The file \texttt{results/witness19.csv} lists all 151 oriented facets with their ternary coefficients. Expand the eight columns of 12.10 as sets and append common labels $7,\ldots,22$. Complete the chain by coning its nonzero modular boundary to a new first vertex. Shift the old labels up by one so that the apex is zero. There are 24 active labels. The resulting integer boundary matrix has 1,499 rows and 151 columns, with rank 151 modulo two and 150 modulo three. Full binary rank gives full rational rank. Thus the ternary dependence is nonliftable.
+
+This construction and the lower bound have different roles. An example verifies feasibility. The reduction and the finite exclusions prove minimality. The value 19 is the smallest dimension covered by the new uniform argument. It has not been proved to be the earliest dimension of permanent equality.
+
+\sub{Two genuine exceptions to a broader claim}
+An affine formula in every dimension would be false. The earlier constructions in investigation 45, rechecked here by ranks over two fields, give
+\begin{center}\small
+\begin{tabular*}{.93\linewidth}{@{\extracolsep{\fill}}rrrrrr@{}}\toprule
+$d$&Facets&Ridges&Rank mod 2&Rank mod 3&$8d-1$\\\midrule
+4&28&63&28&27&31\\
+5&38&103&38&37&39\\\bottomrule
+\end{tabular*}
+\end{center}
+The examples show upper bounds only. The conjecture for $d\ge4$ is
+\[
+                 F_d(3)=\min\{10d-12,8d-1\}.
+\]
+It remains open here for $4\le d\le18$. In particular the unproved range for the affine branch is $6\le d\le18$. The result at $d=3$ in 12.1--12.4 is separate. Neither an exact threshold at other primes nor a classification of all equality cases in high dimension follows.
+
+\sub{Proof dependencies}
+The dimension proof uses fixed-coefficient rigidity, a smallest-minor census and integer inequalities. It is independent of the three-sheeted cover used for the tetrahedron theorem and of the geometric tensor interpretation in 12.8. The archive retains the earlier searches, the independent incidence and tree implementations, the layer comparison and a local check of the last case at dimension 19. The geometric exclusion in 12.15 does not rely on that last computation.
+\src{The new topology results and checks used AI assistance. R07 and R08 document the low-dimensional proofs. Three independent AI reviews cover the reduction, the computational input and the new endpoint respectively. They do not constitute human peer review or formal proof-assistant verification.}
+
+\phantomsection\label{qend}
+\end{document}
